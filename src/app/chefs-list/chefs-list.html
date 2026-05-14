@@ -1,0 +1,47 @@
+<!-- <p>{{chefs|json}}</p>
+{{ chefs[0]|json}}
+<p>{{chefs[0].name}}</p>
+<p>{{chefs[0]["name"]}}</p>
+
+@for(szakacs of chefs;track szakacs.id){
+    <div class="row">
+        <div class="col">{{szakacs.name}}</div>
+        <div class="col">{{szakacs.cuisine}}</div>
+        <div class="col">{{szakacs.base_fee}}</div>
+        <div class="col">{{szakacs.daily_rate}}</div>
+    </div>
+}
+
+<div class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4">
+    @for(szakacs of szakacsok;track szakacs.id){
+        <div class="col">
+            <div class="card h-100">
+                <img [src]="szakacs.image" class="card-img-top" [alt]="szakacs.name">
+                <div class="card-body">
+                    <h5 class="card-title">{{szakacs.name}}</h5>
+                    <h4 class="card-title">{{szakacs.cuisine}}</h4>
+                    <p class="card-text">{{szakacs.description}}</p>
+                </div>
+            </div>
+        </div>
+    }
+</div> -->
+
+<div class="row my-2 fw-bold">
+    @for(oszlop of oszlopok; track oszlop.key){
+        <div class="col">{{oszlop.text}}</div>
+    }
+    <div class="col">Műveletek</div>
+</div>
+
+@for(szakacs of szakacsok; track szakacs.id){
+    <div class="row my-2 ">
+        @for(oszlop of oszlopok; track oszlop.key){
+            <div class="col">{{szakacs[oszlop.key]}}</div>
+        }
+        <div class="col">
+            <button (click)="szerkeszt(szakacs)" type="button" class="btn btn-warning">Szerkeszt</button>
+            <button (click)="torles(szakacs)" type="button" class="btn btn-danger ms-2">Törlés</button>
+        </div>
+    </div>
+}
